@@ -19,7 +19,7 @@ composition `π ∘ φ⁻¹$. This also satisfies the desired property:
 `G₂ →[φ⁻¹] G₁ →[π] G'`
 
 This protocol can be repeated a number of times with Alice choosing a different permutation `π`
-each time, and as long as the number of repetitions is small compared to `|V!|` (`V` being the 
+each time, and as long as the number of repetitions is small compared to `nᵥ!` (`nᵥ` being the 
 number of vertices of the graphs `G₁` and `G₂`) the risk that Bob can reverse engineer the
 isomorphism `φ` is bounded and small.
 
