@@ -18,7 +18,7 @@ This will enable us to produce a succinct and efficiently verifiable correctness
     * [Universe levels in Lean 4](Universe-levels-in-Lean-4)
     * [IPLD and CID](IPLD-and-CID)
     * [Zero knowledge proofs and zk-SNARKs](Zero-knowledge-proofs-and-zk-SNARKs)
-    * [Extended example: Content addressing Universes](Extended-example:-Content-addressing-Universes)
+    * [An example of content addressing Universes](An-example-of-content-addressing-Universes)
 
 * Official documentation
     * [Lean 4](https://leanprover.github.io/documentation/)
