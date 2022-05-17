@@ -14,7 +14,7 @@ Alice to fool Bob with the correct answer each time.
 
 But Alice does know the isomorphism `φ : G₁ → G₂`! If Bob chooses `i = 1`, she simply sends 
 `π`. This exactly satisfies `π(G₁) = G'`. If Bob chooses `i = 2` then Alice sends the the
-composition `π ∘ φ⁻¹$. This also satisfies the desired property:
+composition `π ∘ φ⁻¹`. This also satisfies the desired property:
 
 `G₂ →[φ⁻¹] G₁ →[π] G'`
 
