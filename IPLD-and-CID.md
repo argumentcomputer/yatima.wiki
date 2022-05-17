@@ -1,4 +1,4 @@
-IPLD Stands for **I**nter**p**lanetary **L**inked **D**ata. It is described on the repository
+IPLD Stands for **I**nter**p**lanetary **L**inked **D**ata. It is described on the repository's
 [`README.md`](https://github.com/ipld/ipld) as "a series of standards and formats for describing
 data in a content-addressing-emphatic way."
 
