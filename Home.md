@@ -10,6 +10,14 @@ This will enable us to produce a succinct and efficiently verifiable correctness
 
 ### Execution plan
 
+1. Since we want to build on top of Lean 4 source files, we can take advantage from the fact that its API becomes available for any Lean 4 code that does `import Lean`. Thus, we are creating an application in Lean 4 to make use of its `Lean.Elab.runFrontend` function, which can parse the source files and instantiate `Lean.Environment` for us.
+
+2. With a `Lean.Environment` at hand, we can translate its declarations to our own content-addressed `Yatima` types, such as `Yatima.Expr`, `Yatima.Univ` etc
+
+3. Then we can have our `Yatima` types typechecked with our own Rust/Lean 4 kernels
+
+4. [add Lurk's part here]
+
 ### Learning resources
 
 * Created by the team
