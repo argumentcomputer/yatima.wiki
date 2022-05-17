@@ -59,9 +59,10 @@ An example of a situation where the distinction between `UnivMeta` and `UnivAnon
 that the two functions 
 
 ```lean
-universe u v
-
+universe u
 def id (A : Sort (u + 1)) (x : A) : A := x
+
+universe v
 def id (A : Sort (v + 1)) (x : A) : A := x
 ```
 
