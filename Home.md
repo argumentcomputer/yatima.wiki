@@ -8,17 +8,17 @@ The end goal of this repository is to:
 
 This will enable us to produce a succinct and efficiently verifiable correctness certificate for e.g. [Lean's mathematical library](https://github.com/leanprover-community/mathlib) (and for each of its declarations) once it's ported to Lean 4, which currently takes over [4 hours](https://mathlib-bench.limperg.de/commit/4cf20164ef3c8028c29329e75738ea93ae97a54b) to be typechecked by the Lean 3 kernel (as of May '22).
 
-### The plan of action
+### Execution plan
 
 ### Learning resources
 
 * Created by the team
     * [Yatima Presentation](https://github.com/yatima-inc/yatima-lang/files/8707447/yatima-presentation.pdf)
-    * A deep dive on inductive types in Lean 4
-    * Universe levels in Lean 4
-    * IPLD and CID
-    * Zero knowledge proofs and zk-SNARKs
-    * Extended Example: Content addressing Universes
+    * [Inductive types in Lean 4](../Inductive-types-in-Lean-4)
+    * [Universe levels in Lean 4](../Universe-levels-in-Lean-4)
+    * [IPLD and CID](../IPLD-and-CID)
+    * [Zero knowledge proofs and zk-SNARKs](../Zero-knowledge-proofs-and-zk-SNARKs)
+    * [Extended example: Content addressing Universes](../Extended-example:-Content-addressing-Universes)
 
 * Official documentation
     * [Lean 4](https://leanprover.github.io/documentation/)
