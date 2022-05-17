@@ -25,7 +25,8 @@ This will enable us to produce a succinct and efficiently verifiable correctness
     * [IPLD](https://ipld.io/docs/)
     * [Lurk](https://github.com/lurk-lang/lurk/blob/master/spec/index.md)
 
-* Literature, books, repositories, videos, blogs
+* Literature, books, repositories, videos, pages etc
+    * [Curry–Howard correspondence](https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence)
     * [A presentation about Lurk](https://www.youtube.com/watch?v=iQkedSqQH34&t=708s)
     * [Type-Directed Partial Evaluation](https://www.researchgate.net/publication/2302111_Type-Directed_Partial_Evaluation)
     * [Checking Dependent Types with Normalization by Evaluation: A Tutorial](https://davidchristiansen.dk/tutorials/nbe/#%28part._.Further_.Reading)
