@@ -40,7 +40,7 @@ such a protocol we need to establish three facts:
 * Schnorr Signatures
   
   Given `n`, and `x, y ∈ ℤₙ`, Schnorr signature protocols allow Alice to convince Bob she
-  can fined some `a` for which `xᵃ ≃ y ⊧ n`. This i
+  can fined some `a` for which `xᵃ ≃ y ⊧ n`.
 
 * Graph 3-coloring
 
