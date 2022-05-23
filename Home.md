@@ -12,11 +12,24 @@ This will enable us to produce a succinct and efficiently verifiable correctness
 
 1. Since we want to build on top of Lean 4 source files, we can take advantage from the fact that its API becomes available for any Lean 4 code that does `import Lean`. Thus, we are creating an application in Lean 4 to make use of its `Lean.Elab.runFrontend` function, which can parse the source files and instantiate `Lean.Environment` for us.
 
-2. With a `Lean.Environment` at hand, we can translate its declarations to our own content-addressed `Yatima` types, such as `Yatima.Expr`, `Yatima.Univ` etc, outputting a `.ya` file
+2. With a `Lean.Environment` at hand, we can translate its declarations to our own content-addressed "Yatima" types and populate a `Yatima.Env`
 
-3. Then we can have our `Yatima` types typechecked with our own Rust/Lean 4 kernels
+3. The `Yatima.Env` can be printed to a `.ya` file, which then can be read by a typechecker. Up to this point, everything is done in Lean 4
 
-4. We will also be able to generate `Lurk` programs from `Yatima` types
+4. We can parse `.ya` files and typecheck them with our own kernels. We aim to build a kernel in Lean 4 and another one in Rust
+
+5. Typechecking can be implemented as Lurk programs, expected to be fast/cheap with the use of recursive zk-SNARKs
+
+6. If typechecking succeeds, we can upload the content-addressed environment to IPFS and generate a cryptographic certificate that the original Lean 4 code can be trusted
+
+### Content-addressing
+
+We want our Lean 4 certificates to be "name-irrelevant". That is, the following should be mapped as the very same definition:
+* `def foo : Nat := 0`
+* `def bar : Nat := 0`
+* `def boo := 0`
+
+Having name-irrelevant certificates can reduce the need for duplicate computations if the Lean 4 code doesn't change in semantics.
 
 ### Learning resources
 
