@@ -21,7 +21,6 @@ This will enable us to produce a succinct and efficiently verifiable correctness
 ### Learning resources
 
 * Created by the team
-    * [Yatima Presentation](https://github.com/yatima-inc/yatima-lang/files/8707447/yatima-presentation.pdf)
     * [Inductive types in Lean 4](Inductive-types-in-Lean-4)
     * [Universe levels in Lean 4](Universe-levels-in-Lean-4)
     * [IPLD and CID](IPLD-and-CID)
