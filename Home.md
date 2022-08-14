@@ -1,8 +1,8 @@
 ## Welcome to the yatima-lang wiki!
 
 The end goal of this repository is to:
-* Independently evaluate and typecheck [Lean 4](https://leanprover.github.io/) programs with a kernel implemented both in Rust and Lean 4
 * Content-address every Lean 4 environment, declaration, expression and universe level via using the [IPLD](https://ipld.io/) data format, with a name-irrelevant representation similar to the [Unison language](https://www.unison-lang.org/learn/the-big-idea/)
+* Independently evaluate and typecheck [Lean 4](https://leanprover.github.io/) programs with a kernel implemented in Lean 4
 * Compile Lean programs to the [Lurk](https://github.com/lurk-lang/) zk-SNARK language, so that we can generate zero-knowledge proof, which can be verified in constant-time and space, that a Lean program `f`, with input `x`, evaluates to `y`
 * Compile the Yatima typechecker itself to Lurk, so we can generate zero-knowledge proofs that our Lean typechecker, with inputs `env : Yatima.Environment` and `const : Yatima.Constant`, returns successfully without error. For example, we can produce a cryptographic witness that some definition `def foo : M := N` correctly typechecks, which can be validated without re-running the typechecker.
 
@@ -10,26 +10,21 @@ This will enable us to produce a succinct and efficiently verifiable correctness
 
 ### Execution plan
 
-1. Since we want to build on top of Lean 4 source files, we can take advantage from the fact that its API becomes available for any Lean 4 code that does `import Lean`. Thus, we are creating an application in Lean 4 to make use of its `Lean.Elab.runFrontend` function, which can parse the source files and instantiate `Lean.Environment` for us.
+1. Since we want to build on top of Lean 4 source files, we can take advantage from the fact that its API becomes available for any Lean 4 code that does `import Lean`. Thus, we are creating an application in Lean 4 to make use of its `Lean.Elab.runFrontend` function, which can parse the source files and instantiate a `Lean.Environment` for us. Then with a `Lean.Environment` at hand, we can translate its declarations to our own content-addressed types and populate a `Yatima.Store`, our intermediate representation of Lean 4 objects
 
-2. With a `Lean.Environment` at hand, we can translate its declarations to our own content-addressed "Yatima" types and populate a `Yatima.Env`
+2. The objects in `Yatima.Store` are glued together via CID references, but we can convert them to raw types that use direct references that simplify and speed up the next steps
 
-3. Then the `Yatima.Env` can be printed to a `.ya` file. Up to this point, everything is done in Lean 4
+3. We're going to build a typechecker, that calls the converter mentioned in the previous item and then operates on the resulting (simplified) types
 
-4. We can parse `.ya` files and typecheck them with our own kernels. We aim to build a kernel in Lean 4 and another one in Rust
+4. We're going to build a transpiler, which also calls the converter and then is able to output Lurk code
 
-5. Typechecking can be implemented as Lurk programs, expected to be fast/cheap with the use of recursive zk-SNARKs
+Finally, and this is where the pieces of the puzzle come together, we are going to compile our own typechecker and then transpile it to Lurk. That is, we're going to have a powerful typechecker written in Lurk that's capable of generating cryptographic certificates that the original Lean 4 code typechecks.
 
-6. If typechecking succeeds, we can upload the content-addressed environment to IPFS and generate a cryptographic certificate that the original Lean 4 code can be trusted
-
-### Content-addressing
-
-We want our Lean 4 certificates to be "name-irrelevant". That is, the following should be mapped as the very same definition:
-* `def foo : Nat := 0`
-* `def bar : Nat := 0`
-* `def boo := 0`
-
-Having name-irrelevant certificates can reduce the need for duplicate computations if the Lean 4 code doesn't change in semantics.
+The four steps above are implemented in the following modules, respectively:
+1. `Yatima.Compiler`
+2. `Yatima.Converter`
+3. `Yatima.Typechecker`
+4. `Yatima.Transpiler`
 
 ### Learning resources
 
