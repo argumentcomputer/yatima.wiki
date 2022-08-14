@@ -22,9 +22,9 @@ Finally, and this is where the pieces of the puzzle come together, we are going 
 
 The four steps above are implemented in the following modules, respectively:
 1. [`Yatima.Compiler`](Yatima.Compiler)
-2. `Yatima.Converter`
-3. `Yatima.Typechecker`
-4. `Yatima.Transpiler`
+2. [`Yatima.Converter`](Yatima.Converter)
+3. [`Yatima.Typechecker`](Yatima.Typechecker)
+4. [`Yatima.Transpiler`](Yatima.Transpiler)
 
 ### Learning resources
 
