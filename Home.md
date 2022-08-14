@@ -21,7 +21,7 @@ This will enable us to produce a succinct and efficiently verifiable correctness
 Finally, and this is where the pieces of the puzzle come together, we are going to compile our own typechecker and then transpile it to Lurk. That is, we're going to have a powerful typechecker written in Lurk that's capable of generating cryptographic certificates that the original Lean 4 code typechecks.
 
 The four steps above are implemented in the following modules, respectively:
-1. `Yatima.Compiler`
+1. [`Yatima.Compiler`](Yatima.Compiler)
 2. `Yatima.Converter`
 3. `Yatima.Typechecker`
 4. `Yatima.Transpiler`
