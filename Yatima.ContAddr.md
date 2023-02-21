@@ -10,7 +10,8 @@ inductive Cat | nope | next : Cat → Cat
 Even though `Nat` and `Cat` are different types with different constructors, they have the same structure:
 * No arguments
 * The first constructor has no arguments
-* The second constructor has one argument... a term of itself.
+* The second constructor has one argument... a term of itself
+* No other constructor
 
 Thus, after we strip their names, we expect to end up with the same **anon**ymized data, whose hash should coincide. Then, the meta data is what we would need in order to recover the original Lean environment given the respective anon counterpart.
 
