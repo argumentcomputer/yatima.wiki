@@ -17,12 +17,8 @@ Thus, after we strip their names, we expect to end up with the same **anon**ymiz
 
 This Wiki's home uses the term "declaration" to refer to certain Lean 4 objects, but let's stick to the precise term from now on. Definitions, theorems, inductive types etc are called "constants" in the implementation of `Lean.Environment`. Such constants are the objects of interest for us and, to encode them, we have the following types: `Yatima.IR.ConstAnon` and `Yatima.IR.ConstMeta`.
 
-Following Lean's hierarchy of types to define constants, there are also expressions and universe levels. So we need to define `Yatima.IR.ExprAnon`/`Yatima.IR.ExprMeta` and `Yatima.IR.UnivAnon`/`Yatima.IR.UnivMeta`. Let's do a bottom-up exploration of how we content-address universes, expressions and constants.
+Following Lean's hierarchy of types to define constants, there are also expressions and universe levels. So we need to define `Yatima.IR.ExprAnon`/`Yatima.IR.ExprMeta` and `Yatima.IR.UnivAnon`/`Yatima.IR.UnivMeta`.
 
-## Content-addressing universe levels
-
-## Content-addressing expressions
-
-## Content-addressing constants
+## Hashing
 
 ## Anon and Meta stores
