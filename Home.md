@@ -11,7 +11,7 @@ Before we go over the details, let's enumerate some properties we want the Yatim
 
 The general strategy to achieve those goals is:
 1. Content-address Lean 4 sources with anonymized names, generating Yatima IR data
-2. Build a typechecker in Lean 4 that consumes data linked by hashes (semantically equivalent to the commit hashes that Lurk uses)
+2. Build a typechecker in Lean 4 that consumes data linked by Lurk commit hashes
 3. Transform Yatima IR data into the data format that can be consumed by such typechecker
 4. Build a `Lean 4 → Lurk` compiler and compile the typechecker to Lurk
 
