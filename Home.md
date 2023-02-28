@@ -4,23 +4,21 @@ Yatima is meant to ultimately produce [Lurk](https://lurk-lang.org/) proofs of t
 
 Before we go over the details, let's enumerate some properties we want the Yatima stack to have:
 * The typechecker implementation should be type-safe
-* The typechecker should be efficiently testable over arbitrarily vast input that's already written out there, such as Lean 4's `Init` lib
-* The proofs of typechecking should be name-irrelevant, so names of variables, definitions, theorems, types, universes etc shouldn't affect the resulting Lurk proofs
+* The typechecker should be efficiently testable over arbitrarily vast input that's already out there, such as Lean 4's `Init` lib or even `mathlib`
+* The proofs of typechecking should be name-irrelevant, so the names of variables, definitions, theorems, types, universes etc shouldn't affect the resulting Lurk proofs
 * Processed Lean 4 code should generate data that's efficiently shared via IPFS
 * Previous computational efforts should be cached for future use
 
 The general strategy to achieve those goals is:
-1. Content-address Lean 4 sources with anonymized names, generating Yatima IR data
-2. Build a typechecker in Lean 4 that consumes data linked by Lurk commit hashes
-3. Transform Yatima IR data into the data format that can be consumed by such typechecker
-4. Build a `Lean 4 → Lurk` compiler and compile the typechecker to Lurk
+1. Build a `Lean 4 → Lurk` transpiler
+2. Implement a content-addressing routine for Lean 4 sources that is capable of outputting anonymized data (Yatima IR)
+3. Build a typechecker in Lean 4 that consumes Yatima IR data
 
-We can cross-out the first bullet point because the typechecker is originally written in Lean 4, so type-safety is given. Now let's go deeper and explore the remaining goals.
+Then we can transpile the typechecker to Lurk. Feeding the typechecker in Lurk with the right data, however, becomes a challenge. So we will see how that's done later. But we can already cross-out the first goal since the typechecker is originally written in Lean 4, so type-safety is guaranteed (if we trust the transpiler). Now let's go deeper and explore the remaining goals.
 
 Each item mentioned in the strategy above corresponds to a module in the `yatima` repository, namely
-1. [`Yatima.ContAddr`](Yatima.ContAddr)
-2. [`Yatima.Typechecker`](Yatima.Typechecker)
-3. [`Yatima.Commit`](Yatima.Commit)
-4. [`Yatima.CodeGen`](Yatima.CodeGen)
+1. [`Yatima.CodeGen`](Yatima.CodeGen)
+2. [`Yatima.ContAddr`](Yatima.ContAddr)
+3. [`Yatima.Typechecker`](Yatima.Typechecker)
 
 Such modules are then tied together by the Yatima CLI, whose commands are mentioned in the README.
