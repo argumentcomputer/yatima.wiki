@@ -16,10 +16,10 @@ The general strategy to achieve those goals is:
 
 Feeding the typechecker in Lurk with the right data, however, is not trivial. So we will see how that's done later. But we can already cross-out the first goal since the typechecker is originally written in Lean 4, so type-safety is guaranteed (if we trust the transpiler).
 
-Each item mentioned in the strategy above corresponds to a module in the `yatima` repository, namely
-1. [`Yatima.CodeGen`](Yatima.CodeGen)
-2. [`Yatima.ContAddr`](Yatima.ContAddr)
-3. [`Yatima.Typechecker`](Yatima.Typechecker)
+Each item mentioned in the strategy above corresponds to a module in the `yatima` repository, respectively
+1. [`Yatima.ContAddr`](Yatima.ContAddr)
+2. [`Yatima.Typechecker`](Yatima.Typechecker)
+3. [`Yatima.CodeGen`](Yatima.CodeGen)
 
 Such modules are then tied together by the Yatima CLI, whose commands are mentioned in the README.
 
