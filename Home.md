@@ -10,11 +10,11 @@ Before we go over the details, let's enumerate some properties we want the Yatim
 * Previous computational efforts should be cached for future use
 
 The general strategy to achieve those goals is:
-1. Build a Lean 4 → Lurk transpiler
-2. Implement a content-addressing routine for Lean 4 sources that is capable of outputting anonymized data (Yatima IR)
-3. Build a typechecker in Lean 4 that consumes Yatima IR
+1. Implement a content-addressing routine for Lean 4 sources that is capable of outputting anonymized data (Yatima IR)
+2. Build a typechecker in Lean 4 that consumes Yatima IR
+3. Build a Lean 4 → Lurk transpiler and transpile the typechecker
 
-Then we can transpile the typechecker to Lurk. Feeding the typechecker in Lurk with the right data, however, becomes tricky. So we will see how that's done later. But we can already cross-out the first goal since the typechecker is originally written in Lean 4, so type-safety is guaranteed (if we trust the transpiler). Now let's go deeper and explore the remaining goals.
+Feeding the typechecker in Lurk with the right data, however, is not trivial. So we will see how that's done later. But we can already cross-out the first goal since the typechecker is originally written in Lean 4, so type-safety is guaranteed (if we trust the transpiler).
 
 Each item mentioned in the strategy above corresponds to a module in the `yatima` repository, namely
 1. [`Yatima.CodeGen`](Yatima.CodeGen)
@@ -22,3 +22,5 @@ Each item mentioned in the strategy above corresponds to a module in the `yatima
 3. [`Yatima.Typechecker`](Yatima.Typechecker)
 
 Such modules are then tied together by the Yatima CLI, whose commands are mentioned in the README.
+
+TODO: explain how the remaining goals are fulfilled.
