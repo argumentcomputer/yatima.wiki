@@ -1,6 +1,6 @@
 ## Welcome to the Yatima Wiki!
 
-Yatima is meant to ultimately produce [Lurk](https://lurk-lang.org/) proofs of typechecking for Lean 4 declarations (definitions, theorems etc) by running a Lean 4 typechecker written in Lurk. Developing such a typechecker, however, is a tricky task and this Wiki aims to clarify how we are doing it.
+Yatima is meant to ultimately produce [Lurk](https://lurk-lang.org/) proofs of typechecking for Lean 4 constants (definitions, theorems etc) by running a Lean 4 typechecker written in Lurk. Developing such a typechecker, however, is a tricky task and this Wiki aims to clarify how we are doing it.
 
 Before we go over the details, let's enumerate some properties we want the Yatima stack to have:
 * The typechecker implementation should be type-safe
