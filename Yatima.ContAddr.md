@@ -1,6 +1,4 @@
-This module is responsible for content-addressing the declarations from a `Lean.Environment`, which contains the data extracted from a parsed Lean 4 source file.
-
-Note: until now we've been saying "declarations" to refer to axioms, definitions, theorems etc, but since those are called "constants" in the Lean 4 source code, we shall refer to them by such term from now on.
+This module is responsible for content-addressing the constants from a `Lean.Environment`, which contains the data extracted from a parsed Lean 4 source file.
 
 By "content-addressing" we mean to extract the essential name-irrelevant information from a Lean constant. To illustrate it, let's consider the following inductive types:
 
