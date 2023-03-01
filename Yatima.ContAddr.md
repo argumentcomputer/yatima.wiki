@@ -1,6 +1,8 @@
-This module is responsible for content-addressing an instance of `Lean.Environment`, which is the result of a `Lean.runFrontend` pass.
+This module is responsible for content-addressing the declarations from a `Lean.Environment`, which contains the data extracted from a parsed Lean 4 source file.
 
-By "content-addressing" we mean to extract the essential information from the Lean environment and separate it in two segments: anon and meta data. To illustrate it, consider the following inductive types:
+Note: until now we've been saying "declarations" to refer to axioms, definitions, theorems etc, but since those are called "constants" in the Lean 4 source code, we shall refer to them by such term from now on.
+
+By "content-addressing" we mean to extract the essential name-irrelevant information from a Lean constant. To illustrate it, let's consider the following inductive types:
 
 ```lean
 inductive Nat | zero | succ : Nat → Nat
@@ -13,12 +15,22 @@ Even though `Nat` and `Cat` are different types with different constructors, the
 * The second constructor has one argument... a term of itself
 * No other constructor
 
-Thus, after we strip their names, we expect to end up with the same **anon**ymized data, whose hash should coincide. Then, the meta data is what we would need in order to recover the original Lean environment given the respective anon counterpart.
+Thus, if we strip their names, we expect to end up with the same anonymized data, whose hash should coincide. The datatypes used to capture anonymized constants are what we refer to by Yatima **I**ntermediary **R**epresentation (IR) types. And since we have to reflect Lean's expressiveness, these are the Yatima IR types:
 
-This Wiki's home uses the term "declaration" to refer to certain Lean 4 objects, but let's stick to the precise term from now on. Definitions, theorems, inductive types etc are called "constants" in the implementation of `Lean.Environment`. Such constants are the objects of interest for us and, to encode them, we have the following types: `Yatima.IR.ConstAnon` and `Yatima.IR.ConstMeta`.
+TODO: explicit `Yatima.IR.Univ`, `Yatima.IR.Expr` and `Yatima.IR.Const`
 
-Following Lean's hierarchy of types to define constants, there are also expressions and universe levels. So we need to define `Yatima.IR.ExprAnon`/`Yatima.IR.ExprMeta` and `Yatima.IR.UnivAnon`/`Yatima.IR.UnivMeta`.
+## Content-addressing universe levels
+
+## Content-addressing expressions
+
+## Content-addressing constants
+
+### Straightforward constants
+
+### Mutual blocks
+
+### Definitions
+
+### Inductive types
 
 ## Hashing
-
-## Anon and Meta stores
