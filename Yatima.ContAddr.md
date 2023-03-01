@@ -15,15 +15,21 @@ Even though `Nat` and `Cat` are different types with different constructors, the
 * The second constructor has one argument... a term of itself
 * No other constructor
 
-Thus, if we strip their names, we expect to end up with the same anonymized data, whose hash should coincide. The datatypes used to capture anonymized constants are what we refer to by Yatima **I**ntermediary **R**epresentation (IR) types. And since we have to reflect Lean's expressiveness, these are the Yatima IR types:
+Thus, if we strip their names, we expect to end up with the same anonymized data, whose hash should coincide. The datatypes used to capture anonymized constants are what we refer to by Yatima **i**ntermediary **r**epresentation (IR) types. And since we have to reflect Lean's expressiveness, these are the Yatima IR types:
 
 TODO: explicit `Yatima.IR.Univ`, `Yatima.IR.Expr` and `Yatima.IR.Const`
 
 ## Content-addressing universe levels
 
+[easy]
+
 ## Content-addressing expressions
 
+[easy, but there's a trick involving the use of `Expr.var` to denote recursive calls]
+
 ## Content-addressing constants
+
+[this section is rather involved]
 
 ### Straightforward constants
 
