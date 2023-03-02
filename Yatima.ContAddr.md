@@ -13,7 +13,17 @@ Even though `Nat` and `Cat` are different types with different constructors, the
 * The second constructor has one argument... a term of itself
 * No other constructor
 
-Thus, if we strip their names, we expect to end up with the same anonymized data, whose hash should coincide. The datatypes used to capture anonymized constants are what we refer to by Yatima **i**ntermediary **r**epresentation (IR) types. And since we have to reflect Lean's expressiveness, these are the Yatima IR types:
+Thus, if we strip their names, we expect to end up with the same anonymized data, whose hash should coincide.
+
+### Nats and cats are different, but equal!?
+
+If `Nat` and `Cat` are content-addressed to the same Yatima IR but, in Lean, they are not the same thing, does that create a soundness breach that would allow a proof of `False` in the Yatima typechecker?
+
+[TODO]
+
+# Yatima IR
+
+The datatypes used to capture anonymized constants are what we refer to by Yatima **i**ntermediary **r**epresentation (IR) types. And since we have to reflect Lean's expressiveness, these are the Yatima IR types:
 
 TODO: explicit `Yatima.IR.Univ`, `Yatima.IR.Expr` and `Yatima.IR.Const`
 
