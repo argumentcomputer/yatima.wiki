@@ -15,9 +15,8 @@
     export PATH=$PATH:$HOME/.cargo/bin
     ```
 - Clone the Yatima repo
-- [Install Lean](https://github.com/leanprover/lean4-nightly/releases)
-  Check it worked with `elan show` and `lake --version`
-  This will also ensure you are using the correct toolchain, specified by the `lean-toolchain` file.
+- [Install Lean](https://github.com/leanprover/lean4-nightly/releases)  
+  Check it worked with `elan show` and `lake --version`. This will also ensure you are using the correct toolchain, specified by the `lean-toolchain` file.
 
 ## Step 2. Run the setup script with `lake run setup`
   This will install the `yatima` binary, compile the typechecker to Lurk, and store the relevant files on disk.
@@ -36,7 +35,7 @@ This will generate an environment file (`out.env` by default) which stores the c
 ```
 yatima prove <decl> -e <env> -r
 ```
-where `decl` is the name of the Lean declaration to be typechecked.
+where `decl` is the name of the Lean declaration to be typechecked and `env` is the environment created in Step 3.
 Ex: 
 ```
 yatima prove add_comm -e out.env -r
