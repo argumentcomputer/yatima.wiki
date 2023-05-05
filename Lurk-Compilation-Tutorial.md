@@ -35,7 +35,7 @@ This will generate an environment file (`out.env` by default) which stores the c
 ```
 yatima prove <decl> -e <env> -r
 ```
-where `decl` is the name of the Lean declaration to be typechecked and `env` is the environment created in Step 3.
+where `decl` is the name of the Lean declaration to be typechecked and `env` is the environment created in Step 3.  
 Ex: 
 ```
 yatima prove add_comm -e out.env -r
@@ -47,7 +47,7 @@ This should output some evaluation number (a proxy for performance) and a value.
 Due to the overhead of evaluating a program as large as a typechecker in Lurk, in most cases it is impractical to run compiled Lurk code in the `lurk-rs` REPL with the `yatima prove --rs` flag for the time being. Try running with `-r` for the custom evaluator instead.
 
 ## Troubleshooting
-- Permissions denied on `yatima` binary
+- Permissions denied on `yatima` binary  
   Find its location ($HOME/.local/bin by default) and run `chmod +x yatima`
-- `yatima prove` hanging
+- `yatima prove` hanging  
   See the performance notes and/or try running a smaller file
